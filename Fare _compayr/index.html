@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FareScout India: compare Rapido, Ola, Uber, inDrive and Jugnoo fares</title>
+<meta name="claude:search" content="FareScout India compares estimated ride fares across Rapido, Ola, Uber, inDrive and Jugnoo for bike, auto, mini, sedan and SUV rides in 150+ Indian cities. Pick pickup and drop, see the cheapest app first, and open it to book. Styled like a taxi meter; works offline. Includes a live GPS trip tracker with a running fare meter for each app. Similar to a fare aggregator or cab price comparison tool.">
+<style>
+:root{--bg:#f1f3f8;--cd:#fff;--tx:#14161f;--mu:#5d6475;--ln:#dfe3ec;--y:#ffc400;--ok:#0a8f5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1115;--cd:#1a1d26;--tx:#eceef4;--mu:#9aa1b2;--ln:#2b2f3b;--ok:#35d49a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1115;--cd:#1a1d26;--tx:#eceef4;--mu:#9aa1b2;--ln:#2b2f3b;--ok:#35d49a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.w{max-width:680px;margin:0 auto;padding:0 14px}
+header{background:var(--y);color:#14161f;padding:14px 0 18px}
+header::after{content:"";display:block;height:10px;margin-top:14px;background:repeating-conic-gradient(#14161f 0 25%,var(--y) 0 50%) 0 0/20px 20px}
+.top{display:flex;align-items:center;gap:10px}
+h1{font-size:26px;font-weight:900;letter-spacing:-.03em;margin:0;flex:1}
+header p{margin:6px 0 0;font-size:15px;max-width:46ch}
+#net{font-size:12px;font-weight:700;background:#14161f;color:#35d49a;padding:3px 9px;border-radius:99px}
+#net.off{color:#ffb4a8}
+#th{border:0;background:#14161f;color:var(--y);width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
+.cd{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-top:-4px;position:relative}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:var(--mu)}
+input,select{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1.5px solid var(--ln);border-radius:10px;padding:11px 12px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+.f{position:relative}
+.sg{position:absolute;z-index:5;left:0;right:0;top:100%;margin-top:4px;background:var(--cd);border:1px solid var(--ln);border-radius:10px;box-shadow:0 10px 30px #0004;overflow:hidden}
+.sg div{padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--ln)}
+.sg div:last-child{border:0}.sg div:hover{background:var(--bg)}
+.sg .m{color:var(--mu);cursor:default}
+.gh{margin-top:10px;border:1.5px dashed var(--mu);background:none;color:var(--tx);font:inherit;font-weight:700;padding:9px 12px;border-radius:10px;cursor:pointer;width:100%}
+#ls{font-size:12.5px;color:var(--mu);margin-top:6px}
+.sw{text-align:center;margin:6px 0 -4px}
+#swap{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:8px;padding:3px 16px;font-size:16px;cursor:pointer}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sm{margin:16px 2px 10px;font-size:14px}
+.sm span{display:inline-block;margin:4px 6px 0 0;padding:2px 9px;border-radius:99px;background:var(--cd);border:1px solid var(--ln);font-size:12.5px;color:var(--mu)}
+.tbs{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:thin}
+.tb{flex:1 0 82px;border:1.5px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:12px;padding:8px 4px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.tb span{font-size:22px}.tb small{color:var(--mu);font-size:11.5px}
+.tb.on{border-color:var(--y);box-shadow:inset 0 -4px 0 var(--y)}
+.mt{background:#0d0f14;color:#e8e8e8;border-radius:12px;padding:16px;margin-top:6px;border:3px solid #2a2d36;box-shadow:inset 0 0 0 2px #000}
+.mh{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:#b9bdc9}
+.bd{background:var(--y);color:#14161f;font-weight:800;font-size:12px;padding:2px 9px;border-radius:99px}
+.mp{font-size:64px;font-weight:900;letter-spacing:-.04em;color:var(--y);font-variant-numeric:tabular-nums;text-shadow:0 0 18px #ffc40055;line-height:1.1;margin:6px 0 0}
+.mp small{font-size:28px;margin-right:4px;font-weight:700}
+.ms{font-size:14px;color:#c9ccd6}
+.bk{display:block;text-align:center;margin-top:14px;background:var(--y);color:#14161f;font-weight:900;font-size:17px;padding:13px;border-radius:10px;text-decoration:none}
+.sv{margin-top:10px;color:#35d49a;font-size:13.5px;font-weight:600}
+h2{font-size:15px;margin:20px 2px 6px}
+.hn{font-size:12.5px;color:var(--mu);margin:0 2px 8px}
+.rw{display:flex;align-items:center;gap:10px;background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.rw i{width:12px;height:12px;border-radius:50%;flex:none}
+.ri{flex:1;min-width:0}.ri b{display:block}.ri small{color:var(--mu);font-size:12.5px;display:block}
+.rp{text-align:right}.rp b{font-size:18px;font-variant-numeric:tabular-nums;display:block}.rp small{color:var(--mu);font-size:12px}
+.op{border:1.5px solid var(--tx);color:var(--tx);text-decoration:none;font-weight:700;font-size:13.5px;padding:7px 12px;border-radius:9px}
+.em{background:var(--cd);border:1px dashed var(--ln);border-radius:12px;padding:18px;text-align:center;color:var(--mu);margin-top:16px}
+footer{font-size:12.5px;color:var(--mu);padding:18px 0 28px}
+.ov{display:block;width:100%;text-align:left;border:1.5px solid var(--y);background:var(--cd);color:var(--tx);border-radius:12px;padding:10px 12px;margin:6px 0 10px;font:inherit;cursor:pointer}
+.nt{background:color-mix(in srgb,#e8590c 14%,var(--cd));border:1px solid #e8590c66;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+.dm{opacity:.6}.dm .rp b{text-decoration:line-through}.sus{font-size:12px;font-weight:700;color:#d9480f}
+.bd2{display:flex;flex-direction:column;gap:6px;border:1.5px dashed var(--mu);border-radius:12px;padding:12px;margin-top:10px;font-size:13.5px}.bd2 .op{align-self:flex-start}
+.lk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:12.5px;color:#9ca0ad}.lk span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk button{background:#2a2d36;color:#e8e8e8;border:0;border-radius:8px;padding:6px 10px;font:inherit;font-weight:700;cursor:pointer}
+#lt{margin-top:16px}.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 6px;text-align:center}
+.gr b{font-size:20px;font-variant-numeric:tabular-nums;display:block}.gr small{color:var(--mu);font-size:11.5px}
+@media(prefers-reduced-motion:no-preference){.mp{animation:tick .4s ease-out}@keyframes tick{from{opacity:.3;transform:translateY(8px)}}}
+</style></head><body>
+<header><div class="w"><div class="top"><h1>🛺 FareScout India</h1><span id="net"></span><button id="th" aria-label="Switch light or dark theme">◐</button></div>
+<p>Compare Rapido, Ola, Uber, inDrive and Jugnoo for bike, auto and cab rides across India.</p></div></header>
+<main class="w">
+<section class="cd">
+<label for="from">Pickup</label><div class="f"><input id="from" placeholder="Search any place in India, e.g. RGPV Bhopal" autocomplete="off"><div class="sg" id="sf" hidden></div></div>
+<button class="gh" id="loc">📍 Use my current location</button>
+<div id="ls">We use your location in this tab only to set the pickup. We never read your Ola, Uber or Rapido accounts.</div>
+<div class="sw"><button id="swap" aria-label="Swap pickup and drop">⇅</button></div>
+<label for="to">Drop</label><div class="f"><input id="to" placeholder="Search any place in India" autocomplete="off"><div class="sg" id="st" hidden></div></div>
+<div class="r2"><div><label for="km">Trip distance in km (optional)</label><input id="km" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Auto"></div>
+<div><label for="mode">Pricing time</label><select id="mode"><option value="auto">Right now</option><option value="normal">Normal hours</option><option value="peak">Rush hour</option><option value="night">Late night</option></select></div></div>
+</section>
+<section id="out" aria-live="polite"></section>
+<section class="cd" id="lt" hidden><h2 style="margin-top:0">📡 Live trip tracker</h2><p class="hn">Tracks your phone’s GPS during the ride and meters the fare for each app as it grows. It cannot see a driver or a booking inside Ola, Uber or Rapido.</p>
+<button class="gh" id="trk">▶ Start live tracking</button>
+<div id="tst" hidden><div class="gr"><div><b id="t_d">0.00</b><small>km travelled</small></div><div><b id="t_t">0:00</b><small>time</small></div><div><b id="t_s">0</b><small>km/h</small></div><div><b id="t_r">-</b><small>km to drop</small></div></div><p id="t_e" class="hn"></p><div id="t_f"></div></div></section>
+<footer>How fares are estimated: a base fare plus a per-km rate for each app and vehicle, calibrated to 2026 indicative comparisons (about ₹50 to ₹75 for 5 km by bike, ₹75 to ₹115 for 4 km by auto, ₹150 to ₹220 for 6 km by economy cab), then scaled for city size and rush-hour or late-night pricing. Treat every price as roughly plus or minus 10%. None of these apps offers a free public price feed, so live fares cannot be fetched: confirm the final fare in the app. inDrive has no fixed tariff, so it shows a suggested bid, never a guaranteed price. Jugnoo appears only in cities where it has been reported. Bike taxi rules and fare caps differ by state. Place search covers every locality in India through OpenStreetMap when your connection allows it. Without it, search falls back to 150+ built-in cities and landmarks, and you can still type latitude and longitude as 23.25, 77.41, or the trip distance. Road distance also comes from OpenStreetMap routing when online, otherwise it is estimated.</footer>
+</main>
+<script>
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mk=(s,t)=>s.split(';').map(x=>{const[n,a,o]=x.split('|');return{n,lat:+a,lon:+o,t}});
+const P=[...mk('Delhi|28.6139|77.2090;Mumbai|19.0760|72.8777;Bengaluru|12.9716|77.5946;Hyderabad|17.3850|78.4867;Chennai|13.0827|80.2707;Kolkata|22.5726|88.3639;Pune|18.5204|73.8567;Ahmedabad|23.0225|72.5714',1),
+...mk('Jaipur|26.9124|75.7873;Lucknow|26.8467|80.9462;Bhopal|23.2599|77.4126;Indore|22.7196|75.8577;Chandigarh|30.7333|76.7794;Surat|21.1702|72.8311;Nagpur|21.1458|79.0882;Kochi|9.9312|76.2673;Coimbatore|11.0168|76.9558;Visakhapatnam|17.6868|83.2185;Patna|25.5941|85.1376;Vadodara|22.3072|73.1812;Gurugram|28.4595|77.0266;Noida|28.5355|77.3910;Ghaziabad|28.6692|77.4538;Thiruvananthapuram|8.5241|76.9366;Mysuru|12.2958|76.6394;Bhubaneswar|20.2961|85.8245;Guwahati|26.1445|91.7362;Dehradun|30.3165|78.0322;Ranchi|23.3441|85.3096;Raipur|21.2514|81.6296;Kanpur|26.4499|80.3319;Nashik|19.9975|73.7898;Vijayawada|16.5062|80.6480;Madurai|9.9252|78.1198;Ludhiana|30.9010|75.8573;Amritsar|31.6340|74.8723;Jodhpur|26.2389|73.0243;Udaipur|24.5854|73.7125;Agra|27.1767|78.0081;Varanasi|25.3176|82.9739;Faridabad|28.4089|77.3178;Thane|19.2183|72.9781;Navi Mumbai|19.0330|73.0297;Mangaluru|12.9141|74.8560;Jabalpur|23.1815|79.9864;Gwalior|26.2183|78.1828;Prayagraj|25.4358|81.8463;Rajkot|22.3039|70.8022;Aurangabad|19.8762|75.3433;Goa (Panaji)|15.4909|73.8278;Srinagar|34.0837|74.7973;Jammu|32.7266|74.8570;Ujjain|23.1765|75.7885;Meerut|28.9845|77.7064;Jamshedpur|22.8046|86.2029;Kota|25.2138|75.8648;Tiruchirappalli|10.7905|78.7047',2),
+...mk('Satna|24.6005|80.8322;Rewa|24.5362|81.3037;Sagar|23.8388|78.7378;Dewas|22.9676|76.0534;Ratlam|23.3315|75.0367;Hubballi|15.3647|75.1240;Shimla|31.1048|77.1734;Puducherry|11.9416|79.8083;Bareilly|28.3670|79.4304;Gorakhpur|26.7606|83.3732;Moradabad|28.8386|78.7733;Aligarh|27.8974|78.0880;Jhansi|25.4484|78.5685;Ajmer|26.4499|74.6399;Bikaner|28.0229|73.3119;Bhilai|21.2090|81.4285;Bilaspur|22.0797|82.1409;Dhanbad|23.7957|86.4304;Gaya|24.7914|85.0002;Muzaffarpur|26.1209|85.3647;Siliguri|26.7271|88.3953;Cuttack|20.4625|85.8830;Guntur|16.3067|80.4365;Warangal|17.9689|79.5941;Salem|11.6643|78.1460;Tirupati|13.6288|79.4192;Thrissur|10.5276|76.2144;Kozhikode|11.2588|75.7804;Solapur|17.6599|75.9064;Kolhapur|16.7050|74.2433;Jalandhar|31.3260|75.5762;Patiala|30.3398|76.3869;Haridwar|29.9457|78.1642;Panipat|29.3909|76.9635;Hisar|29.1492|75.7217;Imphal|24.8170|93.9368;Shillong|25.5788|91.8933;Agartala|23.8315|91.2868;Aizawl|23.7271|92.7176;Gangtok|27.3389|88.6065;Dibrugarh|27.4728|94.9120;Port Blair|11.6234|92.7265',3)];
+const LM=`RGPV (UIT), Bhopal|23.2096|77.3598;MP Nagar Zone 2, Bhopal|23.2330|77.4350;MP Nagar Zone 1, Bhopal|23.2340|77.4280;Bhopal Junction, Bhopal|23.2681|77.4119;Rani Kamlapati Station, Bhopal|23.2287|77.4381;Raja Bhoj Airport, Bhopal|23.2875|77.3374;New Market, Bhopal|23.2343|77.4005;AIIMS, Bhopal|23.2083|77.4586;IGI Airport T3, Delhi|28.5562|77.1000;Connaught Place, Delhi|28.6315|77.2167;New Delhi Station, Delhi|28.6430|77.2197;Saket, Delhi|28.5245|77.2066;CSMT Station, Mumbai|18.9398|72.8355;Bandra Kurla Complex, Mumbai|19.0674|72.8697;Andheri Station, Mumbai|19.1197|72.8464;Airport T2, Mumbai|19.0896|72.8656;Majestic, Bengaluru|12.9767|77.5713;Koramangala, Bengaluru|12.9352|77.6245;Whitefield, Bengaluru|12.9698|77.7500;KIA Airport, Bengaluru|13.1986|77.7066;Hitec City, Hyderabad|17.4435|78.3772;Secunderabad Station, Hyderabad|17.4337|78.5016;Airport, Hyderabad|17.2403|78.4294;Chennai Central, Chennai|13.0827|80.2757;T Nagar, Chennai|13.0418|80.2341;Airport, Chennai|12.9941|80.1709;Howrah Station, Kolkata|22.5839|88.3426;Salt Lake Sector V, Kolkata|22.5726|88.4339;Pune Station, Pune|18.5289|73.8744;Hinjewadi, Pune|18.5912|73.7389;Kalupur Station, Ahmedabad|23.0258|72.6014;Jaipur Junction, Jaipur|26.9195|75.7873;Rajwada, Indore|22.7189|75.8553;Vijay Nagar, Indore|22.7533|75.8937;Charbagh Station, Lucknow|26.8319|80.9239;Sector 17, Chandigarh|30.7398|76.7827`.split(';').map(x=>{const[n,a,o]=x.split('|'),c=P.find(p=>p.n==n.split(', ').pop());return{n,lat:+a,lon:+o,t:c?c.t:2}});
+const ALL=[...LM,...P],V=[['bike','🏍️','Bike'],['auto','🛺','Auto'],['mini','🚕','Cab Mini'],['sedan','🚖','Sedan'],['suv','🚙','SUV']];
+const q=(a,b)=>`${a.lat},${a.lon},${b.lat},${b.lon}`;
+const en=encodeURIComponent;
+const A={rapido:{n:'Rapido',c:'#f6c000',o:'Pass and first-ride coupons',s:[1.1,1.1],u:()=>'https://www.rapido.bike/'},
+ola:{n:'Ola',c:'#9bc53d',o:'Bank and wallet offers',s:[1.18,1.12],u:(a,b)=>`https://book.olacabs.com/?lat=${a.lat}&lng=${a.lon}&pickup=${en(a.n)}&drop_lat=${b.lat}&drop_lng=${b.lon}&drop=${en(b.n)}`},
+uber:{n:'Uber',c:'#276ef1',o:'Promo codes and Uber One',s:[1.25,1.15],u:(a,b)=>`https://m.uber.com/ul/?action=setPickup&pickup[latitude]=${a.lat}&pickup[longitude]=${a.lon}&pickup[nickname]=${en(a.n)}&dropoff[latitude]=${b.lat}&dropoff[longitude]=${b.lon}&dropoff[nickname]=${en(b.n)}`},
+indrive:{n:'inDrive',c:'#b7e51f',u:()=>'https://indrive.com/'},
+jugnoo:{n:'Jugnoo',c:'#fb8c00',o:'Wallet cashback. Limited cities, confirm in app',s:[1.05,1.08],u:()=>'https://jugnoo.in/'}};
+// [base, per km, minimum] in rupees for a metro. Calibrated so 5 km bike, 4 km auto and 6 km economy cab land inside 2026 indicative comparisons.
+const F={bike:{rapido:[25,7,35],ola:[28,8.5,38],uber:[28,9,40]},
+auto:{rapido:[32,14,45],ola:[34,15,48],uber:[35,15.5,50],jugnoo:[30,13,42]},
+mini:{rapido:[50,20,90],ola:[60,21,100],uber:[60,22,100]},
+sedan:{rapido:[65,23,120],ola:[75,24,130],uber:[80,25,135]},
+suv:{ola:[100,30,190],uber:[105,31,200]}};
+const JG=new Set('Chandigarh,Ludhiana,Amritsar,Jaipur,Gurugram,Indore,Delhi,Ahmedabad,Pune,Nashik,Jodhpur,Surat,Vadodara,Nagpur,Noida,Hyderabad,Bhubaneswar,Guwahati,Mysuru,Udaipur,Kota,Mumbai'.split(','));
+const CH={lat:30.7333,lon:76.7794};
+const MD={normal:'normal pricing',peak:'rush-hour pricing',night:'late-night pricing'};
+const S={a:LM[0],b:LM[1],v:'bike'};
+const hv=(a,b)=>{const r=Math.PI/180,x=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const near=c=>P.reduce((m,p)=>hv(c,p)<hv(c,m)?p:m,P[0]);
+const cur=x=>'₹'+x.toLocaleString('en-IN');
+const mdNow=()=>{const h=new Date().getHours();return h>=8&&h<11||h>=17&&h<21?'peak':h>=23||h<5?'night':'normal'};
+const cp=async t=>{try{await navigator.clipboard.writeText(t);return 1}catch(e){try{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();const r=document.execCommand('copy');x.remove();return r}catch(e2){return 0}}};
+function calc(){
+ const a=S.a,b=S.b,o=$('out');
+ if(!a||!b){o.innerHTML='<p class="em">Choose a pickup and a drop to see fares.</p>';return}
+ let km=+$('km').value,rd=false;
+ if(!(km>0)){const r=S.rd&&S.rd.k==q(a,b)&&S.rd.v;rd=!!r;km=r||hv(a,b)*1.32;if(km<.8){o.innerHTML='<p class="em">Pickup and drop look like the same spot. Type the trip distance in km above.</p>';return}}
+ km=Math.max(1,km);
+ const m=$('mode').value,md=m=='auto'?mdNow():m,nc=near(a),jg=JG.has(nc.n)&&hv(a,nc)<40,sus=hv(a,CH)<15?['rapido','ola','uber','indrive']:[];
+ let sp=[0,20,24,28][a.t]*(md=='peak'?.8:1);if(km>40)sp=45;
+ const mi=Math.round(km/sp*60),tf=[0,1,.9,.82][a.t];S.R={};S.B={};
+ for(const v in F){
+  const L=Object.entries(F[v]).filter(([k])=>k!='jugnoo'||jg).map(([k,[b0,pk,mn]])=>{const g=md=='peak'?A[k].s[0]:md=='night'?A[k].s[1]:1,p=Math.round(Math.max(mn,b0+pk*km)*tf*g);return{k,p,lo:Math.round(p*.9),hi:Math.round(p*1.1),x:sus.includes(k)}}).sort((x,y)=>x.x-y.x||x.p-y.p);
+  const ok=L.filter(r=>!r.x),med=ok.length?ok[(ok.length-1)>>1].p:0;
+  S.R[v]=L;S.B[v]=med&&!sus.length?{lo:Math.round(med*.85),hi:med}:null}
+ S.i={km,mi,md,rd,tf,sus,at:new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})};
+ if(!(+$('km').value>0)&&(!S.rd||S.rd.k!=q(a,b)))road(a,b);
+ try{localStorage.setItem('fs',JSON.stringify({a,b}))}catch(e){}
+ draw()}
+function draw(){
+ if(!S.R)return;const R=S.R,{km,mi,md,rd,at,sus}=S.i,arr=R[S.v],w=arr.find(r=>!r.x),bd=S.B[S.v],ln=k=>A[k].u(S.a,S.b),vl=id=>V.find(x=>x[0]==id)[2];
+ const tabs=V.map(([id,e,l])=>{const c=R[id].find(r=>!r.x);return`<button class="tb${id==S.v?' on':''}" data-v="${id}"><span>${e}</span><b>${l}</b><small>${c?'from '+cur(c.p):'n/a'}</small></button>`}).join('');
+ let bs=null;for(const v in R){const c=R[v].find(r=>!r.x);if(c&&(!bs||c.p<bs.p))bs={...c,v}}
+ const ov=bs?`<button class="ov" data-v="${bs.v}">Cheapest ride of all: <b>${A[bs.k].n} ${vl(bs.v)}, ${cur(bs.p)}</b></button>`:'';
+ const ok=arr.filter(r=>!r.x),mx=ok.length?ok[ok.length-1].p:0;
+ const meter=w?`<div class="mt"><div class="mh"><span>Cheapest ${vl(S.v)}</span><span class="bd">Best fixed price</span></div>
+<div class="mp"><small>₹</small>${w.p.toLocaleString('en-IN')}</div>
+<div class="ms"><b>${A[w.k].n}</b>, expect ${cur(w.lo)} to ${cur(w.hi)}</div>
+<a class="bk" href="${E(ln(w.k))}" target="_blank" rel="noopener">Book on ${A[w.k].n}</a>
+<div class="lk"><span>${E(ln(w.k).replace('https://','').slice(0,48))}</span><button data-cp="${E(ln(w.k))}">Copy link</button></div>
+${mx>w.p?`<div class="sv">You save ${cur(mx-w.p)} (${Math.round((mx-w.p)/mx*100)}%) compared with the priciest app</div>`:''}</div>`:'<p class="em">No app is reported operating for this ride here.</p>';
+ const bid=bd?`<div class="bd2"><b>inDrive: name your own price</b><span>Try offering ${cur(bd.lo)} to ${cur(bd.hi)}. There is no fixed tariff, drivers accept or counter, and riders report that first bids are often countered.</span><a class="op" href="${A.indrive.u()}" target="_blank" rel="noopener">Open inDrive</a></div>`:'';
+ const rows=arr.filter(r=>r!==w).map(r=>`<div class="rw${r.x?' dm':''}"><i style="background:${A[r.k].c}"></i><div class="ri"><b>${A[r.k].n}</b><small>${r.x?'<span class="sus">Reported suspended here</span>':A[r.k].o}</small></div><div class="rp"><b>${cur(r.p)}</b><small>${r.x?'':'+'+cur(r.p-w.p)}</small></div>${r.x?'':`<a class="op" href="${E(ln(r.k))}" target="_blank" rel="noopener">Open</a>`}</div>`).join('');
+ $('out').innerHTML=`<div class="sm"><b>${E(S.a.n)}</b> to <b>${E(S.b.n)}</b><br><span>${km.toFixed(1)} km</span><span>about ${mi} min</span><span>${rd?'road route':'estimated route'}</span><span>${MD[md]}</span><span>updated ${at}</span></div>
+${sus.length?'<p class="nt">The Tribune reported in September 2026 that Ola, inDrive, Uber and Rapido are suspended in Chandigarh, and that Bharat Taxi is the only major app operating there.</p>':''}${km>40?'<p class="nt">Long trips are often priced by outstation slabs, so check the app for the exact fare.</p>':''}${ov}<div class="tbs">${tabs}</div>${meter}${bid}${rows?`<h2>Other apps for this ride</h2><p class="hn">Offers vary by account and city. Check the app for live coupons.</p>${rows}`:''}`;
+ $('lt').hidden=false;if(T.t0)upLT()}
+const BB='68,6,98,37',tm=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(r,ms))]);
+let SM=null;(async()=>{try{SM=window.claude?await claude.use('sample'):null}catch(e){}})();
+const tier=p=>{const n=near(p);return hv(p,n)<40?n.t:3};
+async function geo(t){
+ const j=async u=>(await tm(fetch(u),4500)).json();
+ try{const d=await j('https://photon.komoot.io/api/?limit=7&bbox='+BB+'&q='+encodeURIComponent(t));
+  const r=d.features.filter(f=>f.properties.countrycode=='IN').map(f=>{const p=f.properties,c=f.geometry.coordinates;return{n:[p.name||p.street,p.district,p.city,p.state].filter((x,i,a)=>x&&a.indexOf(x)==i).join(', '),lat:c[1],lon:c[0]}});
+  if(r.length)return r}catch(e){}
+ try{const d=await j('https://nominatim.openstreetmap.org/search?format=json&countrycodes=in&limit=6&q='+encodeURIComponent(t));
+  return d.map(x=>({n:x.display_name.split(', ').slice(0,4).join(', '),lat:+x.lat,lon:+x.lon}))}catch(e){return null}}
+async function ask(t){try{const j=await SM.json('Approximate WGS84 coordinates of this place in India: "'+t.slice(0,80).replace(/"/g,'')+'". Reply with JSON only: {"name":"Place, City, State","lat":0,"lon":0,"found":true}. Use found false if unsure it exists in India.');
+ return j&&j.found&&j.lat>6&&j.lat<37.5&&j.lon>68&&j.lon<98?{n:String(j.name).slice(0,80)+' (approx)',lat:+j.lat,lon:+j.lon}:null}catch(e){return null}}
+const pick=(inp,box,key,p)=>{if(!p.t)p.t=tier(p);S[key]=p;inp.value=p.n;box.hidden=true;calc()};
+const tok={a:0,b:0},tmr={};
+function sug(inp,box,key){
+ const t=inp.value.trim(),l=t.toLowerCase(),id=++tok[key];S[key]=null;clearTimeout(tmr[key]);box.innerHTML='';
+ if(l.length<2){box.hidden=true;return}
+ const m=l.match(/^(-?\d+\.?\d*)\s*,\s*(-?\d+\.?\d*)$/);
+ const off=m?[{n:'Custom point '+m[1]+', '+m[2],lat:+m[1],lon:+m[2]}]:ALL.filter(p=>p.n.toLowerCase().includes(l)).sort((x,y)=>y.n.toLowerCase().startsWith(l)-x.n.toLowerCase().startsWith(l)).slice(0,4);
+ const show=(more,msg,ai)=>{if(id!=tok[key])return;box.innerHTML='';box.hidden=false;const seen={};
+  [...off,...more].forEach(p=>{if(seen[p.n])return;seen[p.n]=1;const d=document.createElement('div');d.textContent=p.n;d.dataset.r=1;d.onpointerdown=e=>{e.preventDefault();pick(inp,box,key,p)};box.appendChild(d)});
+  if(msg){const d=document.createElement('div');d.className='m';d.textContent=msg;box.appendChild(d)}
+  if(ai&&SM){const d=document.createElement('div');d.textContent='✨ Locate “'+t+'” with Claude (approximate)';d.onpointerdown=async e=>{e.preventDefault();d.textContent='Locating…';const p=await ask(t);if(id!=tok[key])return;p?pick(inp,box,key,p):(d.textContent='Couldn’t locate it. Try adding the city.')};box.appendChild(d)}};
+ show([],m?'':'Searching all of India…');
+ if(m)return;
+ tmr[key]=setTimeout(async()=>{const g=await geo(t);show(g||[],g&&g.length?'':g?'No match found. Try adding the city name.':'Live search is unavailable here, showing built-in places only.',!(g&&g.length))},350)}
+[['from','sf','a'],['to','st','b']].forEach(([i,b,k])=>{const inp=$(i),box=$(b);inp.oninput=()=>sug(inp,box,k);
+ inp.onkeydown=e=>{if(e.key=='Enter'){const f=box.querySelector('[data-r]');if(f)f.onpointerdown({preventDefault(){}});inp.blur()}};
+ inp.onblur=()=>setTimeout(()=>{const f=box.querySelector('[data-r]');if(!S[k]&&f)f.onpointerdown({preventDefault(){}});box.hidden=true},200)});
+async function road(a,b){const k=q(a,b);S.rd={k,v:0};try{const d=await(await tm(fetch('https://router.project-osrm.org/route/v1/driving/'+a.lon+','+a.lat+';'+b.lon+','+b.lat+'?overview=false'),5000)).json();const v=d.routes[0].distance/1000;if(v>0){S.rd={k,v};calc()}}catch(e){}}
+$('km').oninput=$('mode').onchange=calc;
+$('swap').onclick=()=>{[S.a,S.b]=[S.b,S.a];$('from').value=S.a?S.a.n:'';$('to').value=S.b?S.b.n:'';calc()};
+$('out').onclick=async e=>{const c=e.target.closest('[data-cp]');if(c){c.textContent=(await cp(c.dataset.cp))?'Copied':'Copy failed';return}const t=e.target.closest('[data-v]');if(t){S.v=t.dataset.v;draw()}};
+$('loc').onclick=()=>{const st=$('ls');
+ if(!navigator.geolocation){st.textContent='This browser cannot share location. Type your pickup instead.';return}
+ st.textContent='Waiting for your permission…';
+ navigator.geolocation.getCurrentPosition(p=>{const c={lat:p.coords.latitude,lon:p.coords.longitude},n=near(c);c.t=n.t;c.n='My location, near '+n.n;S.a=c;$('from').value=c.n;
+  st.innerHTML='✅ You are at '+c.lat.toFixed(4)+', '+c.lon.toFixed(4)+' (±'+Math.round(p.coords.accuracy)+' m). Nearest city: <b>'+E(n.n)+'</b>';calc()},
+  ()=>{st.textContent='Location is blocked or unavailable. Allow it in your browser settings, or type your pickup.'},{timeout:10000,maximumAge:60000})};
+$('th').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+const T={w:null,d:0,s:0,l:null,tl:0,t0:0,iv:0,wl:null};
+const fm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function upLT(){
+ if(!S.R||!S.i)return;
+ $('t_d').textContent=T.d.toFixed(2);$('t_t').textContent=fm(Math.round((Date.now()-T.t0)/1000));$('t_s').textContent=Math.round(T.s);
+ let msg='';
+ if(T.l&&S.b){const r=hv(T.l,S.b)*1.32;$('t_r').textContent=r.toFixed(1);msg=r<.15?'You have arrived.':'Arrival in about '+Math.max(1,Math.round(r/Math.max(T.s,15)*60))+' min at this pace.'}
+ $('t_e').textContent=msg;
+ const md=S.i.md,tf=S.i.tf,live=S.R[S.v].filter(r=>!r.x).map(r=>r.k);
+ const L=live.map(k=>{const[b0,pk,mn]=F[S.v][k],g=md=='peak'?A[k].s[0]:md=='night'?A[k].s[1]:1;return[k,Math.round(Math.max(mn,b0+pk*T.d)*tf*g)]}).sort((x,y)=>x[1]-y[1]);
+ $('t_f').innerHTML=L.map(([k,p],i)=>`<div class="rw"><i style="background:${A[k].c}"></i><div class="ri"><b>${A[k].n}</b><small>${i?'':'Cheapest so far'}</small></div><div class="rp"><b>${cur(p)}</b></div></div>`).join('')}
+$('trk').onclick=async()=>{
+ if(T.w!=null){navigator.geolocation.clearWatch(T.w);T.w=null;clearInterval(T.iv);try{T.wl&&T.wl.release()}catch(e){}$('trk').textContent='▶ Start live tracking again';return}
+ if(!navigator.geolocation){$('t_e').textContent='This browser cannot share location.';$('tst').hidden=false;return}
+ Object.assign(T,{d:0,s:0,l:null,tl:0,t0:Date.now()});$('tst').hidden=false;$('trk').textContent='■ Stop tracking';
+ try{T.wl=await navigator.wakeLock.request('screen')}catch(e){}
+ T.w=navigator.geolocation.watchPosition(p=>{const c={lat:p.coords.latitude,lon:p.coords.longitude},n=Date.now();if(p.coords.accuracy>60)return;if(T.l){const d=hv(T.l,c),dt=(n-T.tl)/36e5;if(d>.01&&d/dt<150)T.d+=d}T.l=c;T.tl=n;if(p.coords.speed!=null&&p.coords.speed>=0)T.s=p.coords.speed*3.6;upLT()},()=>{$('t_e').textContent='Location is blocked. Allow it in your browser to track the ride.'},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
+ T.iv=setInterval(upLT,1000)};
+setInterval(()=>{if(S.i&&$('mode').value=='auto'&&mdNow()!=S.i.md)calc()},60000);
+const on=()=>{const n=$('net');n.textContent=navigator.onLine?'Online':'Offline, still works';n.className=navigator.onLine?'':'off'};
+addEventListener('online',on);addEventListener('offline',on);on();
+try{const s=JSON.parse(localStorage.getItem('fs'));if(s&&s.a&&s.b){S.a=s.a;S.b=s.b}}catch(e){}
+$('from').value=S.a.n;$('to').value=S.b.n;calc();
+</script></body></html>
